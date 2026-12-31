@@ -38,7 +38,7 @@ flowchart TB
 | Runtime | Model loader for GGUF, a tokenizer family written by hand (byte-level BPE, SentencePiece, Qwen and Llama pre-tokenizers, no regex crate), sampling in llama.cpp's order, an executor that keeps launch plans by fingerprint, and a server with OpenAI-style routes |
 | Numerics | Default numerics are fast; a `GgmlCompatible` setting follows llama.cpp bit for bit for reference checks |
 | Train | Reverse-mode autodiff over the shared IR, a graph fuser that collapses chains between matmuls into single kernels, flash attention forward and backward, a fused cross-entropy, a one-pass multi-tensor AdamW, and the step recorded once and replayed as one submission |
-| Own drivers | NVIDIA SM86 (run on an RTX 3060), AMD RDNA2 (an integrated laptop GPU), Intel Gen9 (UHD 630), Apple. Each talks to the render node with `open`, `ioctl` and `mmap` from Rust declarations; no C is compiled |
+| Own drivers | NVIDIA SM86 (run on an RTX 3060), AMD RDNA2 (an integrated laptop GPU), Intel Gen9 (UHD 630), Apple. Each talks to the render node with `open`, `ioctl` and `mmap` from Rust; no C is compiled |
 | API layers | Eight translation layers that load as the real library names (`libcuda`, a Vulkan ICD, `d3d12.dll` under Wine, and so on), each tested against that API's public conformance suite or the vendor's own sample programs |
 | Browser | A workspace member that runs the engine on WebGL 2 |
 | Research | A reasoning-as-graph-edits engine scaffolded on the same contracts, with models trained on it; reported only as a consumer of the stack, not as a result |

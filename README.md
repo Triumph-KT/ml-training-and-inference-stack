@@ -27,9 +27,17 @@ Five layers over one set of contracts:
   and Apple Metal code, plus own userspace GPU drivers and eight graphics and compute API translation layers
   (CUDA, Vulkan, OpenCL, Direct3D 12, Metal, OpenGL, WebGPU, SYCL).
 - **Runtime:** inference for Qwen2.5, Qwen3, Qwen3.5, Llama 3.2 and Granite models from GGUF files, LoRA adapters, an
-  OpenAI-style server, and Rust re-implementations of speech, audio, video and upscaling engines.
+  OpenAI-style server, and Rust ports of speech, audio, video and upscaling engines.
 - **Train:** classical learners, deep layers, objectives, LoRA and full fine-tuning, distributed training, evaluation.
 - **Web:** the same engine in the browser on WebGL 2.
+
+## Built on others' work
+- CPU numerics (exp, SiLU, softmax, RoPE) and one tokenizer are ports of llama.cpp / ggml code (MIT), which is why
+  results can match bit for bit.
+- The speech, audio and video engines are Rust ports of [audio.cpp](https://github.com/0xShug0/audio.cpp) (Apache-2.0)
+  and whisper.cpp (MIT) algorithms, plus LTX-Video components.
+- CUDA export tables are ported from ZLUDA (MIT/Apache-2.0); Apple instruction bit layouts derive from applegpu
+  (BSD-3-Clause); some Intel and NVIDIA hardware layouts and latencies follow Mesa (MIT).
 
 ## Stack
 Rust 1.99.1 (MSRV 1.85) · SPIR-V · PTX · SASS · Metal Shading Language · Vulkan · CUDA driver API · WebGL 2 · GGUF ·
